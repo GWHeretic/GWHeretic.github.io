@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import { collectSyncElements } from '../lib/sync-elements.mjs'
 
@@ -197,15 +197,21 @@ onMounted(async () => {
     }
     
     syncSpans.forEach(el => {
-      el.style.cursor = 'pointer'
       el.addEventListener('click', () => {
-        if (audioRef.value) {
-          // If the user manually clicks a paragraph, we assume they want to sync
-          isAutoScrollActive.value = true 
-          audioRef.value.currentTime = parseFloat(el.dataset.start)
-          audioRef.value.play()
-        }
+        // Text clicks arm only AFTER the Listen chip expanded the
+        // player — before that they're plain prose, and firing
+        // play() left the hidden <audio> running with no controls.
+        if (!audioRef.value || !isListening.value) return
+        isAutoScrollActive.value = true
+        audioRef.value.currentTime = parseFloat(el.dataset.start)
+        audioRef.value.play()
       })
+    })
+
+    // The pointer cursor advertises seek-on-click, so it follows the
+    // same gate — plain text until the player is live.
+    watch(isListening, (on) => {
+      syncSpans.forEach(el => { el.style.cursor = on ? 'pointer' : '' })
     })
 
   } catch (err) {
