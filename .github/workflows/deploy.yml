@@ -62,13 +62,15 @@ jobs:
         # but the step still goes red so failures are visible.
         continue-on-error: true
         env:
-          # Primary Kokoro-FastAPI server (OpenAI-compatible /v1).
-          KOKORO_BASE_URL: https://voice.i.rickey.io/v1
-          KOKORO_API_KEY: ${{ secrets.KOKORO_API_KEY }}
-          # Secondary Kokoro server — requests fail over to it when the
-          # primary is down/crashing. Accepts any api key today.
-          KOKORO_FALLBACK_URL: https://mynah-01.dev.btwo.me/v1
-          KOKORO_FALLBACK_KEY: ${{ secrets.MYNAH_KOKORO_KEY }}
+          # Primary: mynah-01 (better backend) — needs the mk_ API token
+          # (mint at https://mynah.btwo.me/apps-tts-settings.html and
+          # store as the MYNAH_KOKORO_KEY repo secret). Until the secret
+          # exists the server 401s, so voice.i.rickey.io is primary.
+          KOKORO_BASE_URL: https://mynah-01.dev.btwo.me/v1
+          KOKORO_API_KEY: ${{ secrets.MYNAH_KOKORO_KEY }}
+          # Fallback keeps deploys working if mynah-01 is down.
+          KOKORO_FALLBACK_URL: https://voice.i.rickey.io/v1
+          KOKORO_FALLBACK_KEY: ${{ secrets.KOKORO_API_KEY }}
         run: npm run generate-audio
 
       - name: Build VitePress Site

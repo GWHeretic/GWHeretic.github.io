@@ -539,8 +539,19 @@ async function processFile(filePath) {
     // Renames are atomic; hash is written last as the commit marker. A
     // crash between the two renames self-heals next run: the mismatched
     // pair fails the hash check and the realign path rebuilds the map.
-    if (!audioFresh) await fs.rename(tmpAudio, finalAudioPath);
-    await fs.rename(tmpMap, syncMapPath);
+    // Windows: a fresh .tmp is often briefly locked by AV/indexing, so
+    // rename retries a few times on EPERM/EACCES/EBUSY before failing.
+    const renameRetry = async (src, dst) => {
+      for (let i = 0; ; i++) {
+        try { return await fs.rename(src, dst); }
+        catch (e) {
+          if (i >= 7 || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
+          await new Promise(r => setTimeout(r, 300 * (i + 1)));
+        }
+      }
+    };
+    if (!audioFresh) await renameRetry(tmpAudio, finalAudioPath);
+    await renameRetry(tmpMap, syncMapPath);
     await fs.writeFile(hashPath, `${MAP_VERSION}:${textHash}\n`);
   } catch (err) {
     await Promise.all([
