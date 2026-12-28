@@ -176,6 +176,10 @@ html.dark {
    Hero Section: Safe Header Clearance & Layout Centering
 --------------------------------------------------- */
 .VPHero {
+  /* VitePress's stock negative margin uses var(--vp-nav-height) with no
+     fallback — if the token resolves empty the margin silently drops to
+     0 and the padding alone can't tuck the hero under the navbar. */
+  margin-top: calc((var(--vp-nav-height, 64px) + var(--vp-layout-top-height, 0px)) * -1) !important;
   padding-top: calc(var(--vp-nav-height, 64px) + 0.5rem) !important;
   padding-bottom: 3rem !important;
 }
