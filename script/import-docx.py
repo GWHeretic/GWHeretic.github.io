@@ -37,19 +37,28 @@ ROMAN = {'ONE': 1, 'TWO': 2, 'THREE': 3, 'FOUR': 4, 'FIVE': 5,
 
 def para_runs_md(p):
     """Render a paragraph's runs as markdown, preserving bold/italic."""
-    parts = []
+    # Word splits runs at every style-record boundary, so an author
+    # bolding 'First,' arrives as 'First' + ',' in two bold runs —
+    # adjacent same-format runs must merge or markdown sees the
+    # '**First****,**' seam and prints literal asterisks.
+    merged = []
     for r in p.runs:
-        t = r.text
-        if not t:
+        if not r.text:
             continue
+        if merged and merged[-1][0] == (r.bold, r.italic):
+            merged[-1][1] += r.text
+        else:
+            merged.append([(r.bold, r.italic), r.text])
+    parts = []
+    for (bold, italic), t in merged:
         # leading/trailing spaces must live OUTSIDE the markers or
         # markdown treats them as literal asterisks
         m = re.match(r'^(\s*)(.*?)(\s*)$', t, re.S)
         lead, core, trail = m.groups()
         if core:
-            if r.bold:
+            if bold:
                 core = f'**{core}**'
-            if r.italic:
+            if italic:
                 core = f'*{core}*'
         parts.append(lead + core + trail)
     return ''.join(parts).strip()

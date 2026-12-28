@@ -48,7 +48,7 @@ to generate
 
 ## Fruits and vegetables
 
-**Bio****based chemicals** such as butanol and acetone
+**Biobased chemicals** such as butanol and acetone
 
 According to the Department of Energy, the costs of clean energy technologies residential and utility- solar, land-based wind, and LED 40 to 90
 

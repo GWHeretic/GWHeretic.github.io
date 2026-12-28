@@ -20,15 +20,15 @@ Earth is  4.5 billion years old.  that immense timescale it has . Life in the fo
 
 not  life  without . During the hundreds of millions of years that followed, Earth  events nearly  than  extinction events have occurred since multicellular life emerged. Among them, five were  and are  **mass extinctions**.
 
-**450 million years ago** **Ordovician-Silurian Mass Extinction:** 60–70 of  species  extinct. global cooling,  and in .
+**450 million years ago Ordovician-Silurian Mass Extinction:** 60–70 of  species  extinct. global cooling,  and in .
 
-**375** **million years ago** **Late Devonian Mass Extinction:** 70 of species series of extinction  lasting millions of years.  and rising  the .
+**375 million years ago Late Devonian Mass Extinction:** 70 of species series of extinction  lasting millions of years.  and rising  the .
 
-**252 million years ago** **Permian** **Mass Extinction:** 90–96 of  species  as the the  global warming ocean acidification also
+**252 million years ago Permian Mass Extinction:** 90–96 of  species  as the the  global warming ocean acidification also
 
-**million years ago** **Triassic-Jurassic Mass Extinction:** 70–75 of species  extinct.  climate change and  non-dinosaurian archosaurs, therapsids and large amphibians dinosaurs to .
+**million years ago Triassic-Jurassic Mass Extinction:** 70–75 of species  extinct.  climate change and  non-dinosaurian archosaurs, therapsids and large amphibians dinosaurs to .
 
-**66 million years ago** **Cretaceous-Paleogene Mass Extinction:** 75 of species  a  asteroid  earthquakeswas also  time event  the  of  non-avian dinosaurs pterosaurs, marine reptiles mosasaurs plesiosaurs
+**66 million years ago Cretaceous-Paleogene Mass Extinction:** 75 of species  a  asteroid  earthquakeswas also  time event  the  of  non-avian dinosaurs pterosaurs, marine reptiles mosasaurs plesiosaurs
 
 crocodilians, and mammals and eventually became the dominant terrestrial vertebrates .
 

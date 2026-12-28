@@ -13,13 +13,13 @@ There seems to be a growing hysteria surrounding global warming today, particula
 
 There are a couple of things I can say for sure.
 
-**First****,** the destruction of planet Earth will not happen simply because we utilize fossil fuels or release CO₂ into the atmosphere. Even after accounting for the CO₂ in our atmosphere, there will still be approximately 50 times as much dissolved CO₂ in our oceans. Oceans may rise and fall, as they have many times throughout Earth's history, and greenhouse gas levels may increase and decrease, but Earth will continue rotating around the Sun, and the Moon will continue revolving around Earth. The Sun will remain at the center of our solar system, carrying it along on its approximately 250-million-year orbit around the center of the Milky Way Galaxy, long after mankind has disappeared from the planet.
+**First,** the destruction of planet Earth will not happen simply because we utilize fossil fuels or release CO₂ into the atmosphere. Even after accounting for the CO₂ in our atmosphere, there will still be approximately 50 times as much dissolved CO₂ in our oceans. Oceans may rise and fall, as they have many times throughout Earth's history, and greenhouse gas levels may increase and decrease, but Earth will continue rotating around the Sun, and the Moon will continue revolving around Earth. The Sun will remain at the center of our solar system, carrying it along on its approximately 250-million-year orbit around the center of the Milky Way Galaxy, long after mankind has disappeared from the planet.
 
 Think about it. Earth has been revolving around the Sun for 4.5 billion years. It has continued evolving through the millennia, developing conditions that support life. Why should we suddenly believe that everything will disappear within the next 10 years? Do we really think Earth will go spiraling off into space? Why? Because we opened Pandora's box and discovered fossil fuels? Aren't fossil fuels organic materials formed on Earth over millions of years?
 
 Are we going to force everyone to buy an electric car or ride a bicycle? And what are we going to do with the 1.5 billion gasoline-powered cars already on the road today?
 
-**Second****,** the world's economy could certainly collapse if we fail to exercise a modicum of common sense in our efforts to eliminate fossil fuels and control our environment.
+**Second,** the world's economy could certainly collapse if we fail to exercise a modicum of common sense in our efforts to eliminate fossil fuels and control our environment.
 
 Eliminating fossil fuels would mean dismantling the systems that power our internal combustion engines and keep automobiles, trucks, trains, ships, and airplanes operating. Such a transition, without practical and affordable alternatives, could devastate entire industries. The petroleum industry, transportation, travel, pharmaceuticals, steel, and manufacturing would be just the beginning. Millions of jobs could disappear. Our healthcare system would be severely disrupted. Our military could struggle to function. Our standard of living would plummet.
 
