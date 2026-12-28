@@ -68,8 +68,8 @@ const CHAIN_EXCLUDE = new Set([
 const bookItems = readingOrder.filter(item => item.link.startsWith('/chapters/'))
 
 export default defineConfig({
-  title: "Global Warming Heretic",
-  description: "A narrated reading of the published book Global Warming Heretic.",
+  title: "Global Warming Heresy",
+  description: "A narrated reading of the book Global Warming Heresy — and the Religion of Environmentalism.",
   // Project site → https://gwheretic.github.io/GWHeretic/
   // Change to '/' if a custom domain is wired up.
   base: '/GWHeretic/',
@@ -98,7 +98,7 @@ export default defineConfig({
     ],
 
     footer: {
-      copyright: 'Global Warming Heretic'
+      copyright: 'Global Warming Heresy'
     },
 
     socialLinks: [
