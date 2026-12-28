@@ -209,6 +209,20 @@ html.dark {
   background-color: var(--vp-nav-screen-bg-color) !important;
 }
 
+/* Replace the "..." overflow flyout (768–1279px) with the appearance
+   switch inline in the bar. Below 768px the hamburger screen already
+   carries the switch, so the flyout is never needed. */
+.VPNavBarExtra {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .VPNavBarAppearance {
+    display: flex !important;
+    align-items: center;
+  }
+}
+
 .VPLocalNav {
   position: sticky !important;
   top: 63px !important;

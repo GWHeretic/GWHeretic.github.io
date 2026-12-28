@@ -98,16 +98,9 @@ export default defineConfig({
     ],
 
     footer: {
+      message: 'View source on <a href="https://github.com/GWHeretic/GWHeretic.github.io">GitHub</a>',
       copyright: 'Global Warming Heresy'
-    },
-
-    socialLinks: [
-      {
-        icon: 'github',
-        link: 'https://github.com/GWHeretic/GWHeretic',
-        ariaLabel: 'Site Sourcecode'
-      },
-    ]
+    }
   },
 
   transformPageData(pageData) {
