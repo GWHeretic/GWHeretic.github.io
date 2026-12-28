@@ -34,7 +34,7 @@ audio: /audio/index.mp3
 *Global Warming Heresy — and the Religion of Environmentalism* is a book by John Rickey, a marine biologist turned petroleum-industry veteran who calls himself the global warming heretic. Read the Prologue and Introduction free, plus the opening of all nine chapters.
 
 <div class="next-page">
-  <a class="next-page-link" href="/GWHeretic/prologue">
+  <a class="next-page-link" href="/prologue">
     <span class="next-page-desc">Next page</span>
     <span class="next-page-title">Prologue →</span>
   </a>

@@ -70,9 +70,9 @@ const bookItems = readingOrder.filter(item => item.link.startsWith('/chapters/')
 export default defineConfig({
   title: "Global Warming Heresy",
   description: "A narrated reading of the book Global Warming Heresy — and the Religion of Environmentalism.",
-  // Project site → https://gwheretic.github.io/GWHeretic/
-  // Change to '/' if a custom domain is wired up.
-  base: '/GWHeretic/',
+  // Organization site → https://gwheretic.github.io/
+  // Change to '/<repo>/' if this ever moves back to a project site.
+  base: '/',
   cleanUrls: true,
 
   vite: {

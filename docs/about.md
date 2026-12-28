@@ -29,4 +29,4 @@ Questions about the book or an order: [globalwarmingheretic@gmail.com](mailto:gl
 
 ## Source
 
-Built with [VitePress](https://vitepress.dev). Repository: [github.com/GWHeretic/GWHeretic](https://github.com/GWHeretic/GWHeretic).
+Built with [VitePress](https://vitepress.dev). Repository: [github.com/GWHeretic/GWHeretic.github.io](https://github.com/GWHeretic/GWHeretic.github.io).
