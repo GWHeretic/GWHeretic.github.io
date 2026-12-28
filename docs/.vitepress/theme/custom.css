@@ -182,9 +182,29 @@ body {
   margin: 2.5rem auto 0 !important;
   max-width: 320px;
   width: 100%;
+  flex-grow: 0 !important;
+  min-height: 0 !important;
+}
+
+/* VitePress's hero image is a logo tile: .image-src is absolutely
+   centered inside a fixed square .image-container stage, capped at
+   192/256/320px. That scheme can't size a portrait book cover, so we
+   un-position the img and let it (and the stage) size naturally. */
+.VPHero .image-container {
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  display: block !important;
 }
 
 .VPHero .image-src {
+  position: static !important;
+  transform: none !important;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100% !important;
+  max-height: none !important;
   margin: 0 auto;
 }
 
