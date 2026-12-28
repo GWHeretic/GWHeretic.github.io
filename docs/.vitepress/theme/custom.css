@@ -173,8 +173,21 @@ body {
   margin-right: auto !important;
 }
 
-/* The cover mockup already carries its own backdrop — frame it like a
-   displayed copy rather than floating it on the page bg */
+/* The cover mockup is a display piece: keep it below the CTAs with
+   clean spacing and a sane max width. VitePress's stock hero gives
+   .image negative margins tuned for its split row; under our centered
+   column they drag the cover up over the tagline. */
+.VPHero .image {
+  order: 2 !important;
+  margin: 2.5rem auto 0 !important;
+  max-width: 320px;
+  width: 100%;
+}
+
+.VPHero .image-src {
+  margin: 0 auto;
+}
+
 .VPHero .image-bg {
   opacity: 0.9;
 }
