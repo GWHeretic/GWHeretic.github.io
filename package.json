@@ -1,0 +1,23 @@
+{
+  "name": "gwheretic",
+  "version": "0.1.0",
+  "description": "Global Warming Heretic — a TTS-narrated reading of the published book, powered by VitePress + Kokoro-FastAPI.",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "generate-audio": "node script/kokoro-pipeline.js",
+    "check-audio-sync": "node script/check-audio-sync.mjs"
+  },
+  "dependencies": {
+    "vitepress": "latest",
+    "vue": "latest"
+  },
+  "devDependencies": {
+    "audio-decode": "^3.12.0",
+    "linkedom": "^0.18.15",
+    "music-metadata": "^10.0.0",
+    "remark": "^15.0.1"
+  }
+}
