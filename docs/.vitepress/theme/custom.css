@@ -71,9 +71,54 @@ body {
   letter-spacing: 0.01em;
 }
 
-.VPHero .name,
+/* Hero title echoes the cover's type stack:
+   "GLOBAL WARMING" — letter-spaced grotesque caps in the teal ink
+   "HERESY"         — massive vermillion slab (span inside .name)
+   .text            — italic serif subtitle */
+:root {
+  --title-ink: #193337;
+}
+html.dark {
+  --title-ink: #7fb8ac;
+}
+
+.VPHero .name {
+  font-family: var(--vp-font-family-base);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(1.3rem, 4.5vw, 2.1rem) !important;
+  line-height: 1.15 !important;
+  max-width: none !important;
+  color: var(--title-ink);
+}
+
+.VPHero .name.clip {
+  background: none !important;
+  -webkit-text-fill-color: var(--title-ink) !important;
+}
+
+.VPHero .name .heresy-word {
+  display: block;
+  font-size: clamp(3rem, 13vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-top: 0.06em;
+  color: #d83206;
+  -webkit-text-fill-color: #d83206;
+}
+
 .VPHero .text {
   font-family: var(--book-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 3.2vw, 1.45rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0;
+  max-width: none !important;
+  margin-top: 0.5em;
+  color: var(--title-ink);
 }
 
 /* Drop cap on the paragraph opening each page — chapter-lead feel */

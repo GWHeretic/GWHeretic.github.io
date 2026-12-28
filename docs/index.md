@@ -3,7 +3,7 @@ layout: home
 title: Global Warming Heresy
 
 hero:
-  name: "Global Warming Heresy"
+  name: 'GLOBAL WARMING <span class="heresy-word">HERESY</span>'
   text: "and the Religion of Environmentalism"
   tagline: "A book by John Rickey — read the opening chapters, or press Listen and let the book read itself to you."
   image:
