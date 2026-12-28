@@ -1,5 +1,6 @@
 ---
 title: Introduction
+audio: /audio/introduction.mp3
 ---
 
 <ClientOnly>

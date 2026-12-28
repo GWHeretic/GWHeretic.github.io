@@ -375,6 +375,18 @@ function resolveAudioName(content, filename) {
   return m ? m[1] : filename;
 }
 
+// import-docx.py rewrites a page's frontmatter and drops `audio:`; a
+// content-hash skip then leaves it missing and the Listen chip loses
+// its src. Injection is cheap, so it runs even on the skip path.
+async function ensureAudioFrontmatter(filePath, content, outName) {
+  if (content.includes('audio: ')) return;
+  const updated = content.replace(
+    /^[\s﻿]*---\r?\n([\s\S]*?)\r?\n---/,
+    `---\n$1\naudio: /audio/${outName}.mp3\n---`
+  );
+  if (updated !== content) await fs.writeFile(filePath, updated);
+}
+
 async function processFile(filePath) {
   const filename = path.basename(filePath, '.md');
   if (SKIP.has(filename)) return;
@@ -414,6 +426,7 @@ async function processFile(filePath) {
     const stored = prevHash.trim();
     if (stored === `${MAP_VERSION}:${textHash}`) {
       console.log(`Skipping ${filename} (content + map version unchanged)`);
+      await ensureAudioFrontmatter(filePath, content, outName);
       return;
     }
     // Bare hash or other-version hash with same text → audio is current.
@@ -561,14 +574,7 @@ async function processFile(filePath) {
     throw err;
   }
 
-  let updatedContent = content;
-  if (!updatedContent.includes('audio: ')) {
-    updatedContent = updatedContent.replace(
-      /^[\s\uFEFF]*---\r?\n([\s\S]*?)\r?\n---/, 
-      `---\n$1\naudio: /audio/${outName}.mp3\n---`
-    );
-    await fs.writeFile(filePath, updatedContent);
-  }
+  await ensureAudioFrontmatter(filePath, content, outName);
 
   console.log(`Successfully generated audio and sync map for ${filename}`);
 }

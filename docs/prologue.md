@@ -1,5 +1,6 @@
 ---
 title: Prologue
+audio: /audio/prologue.mp3
 ---
 
 <ClientOnly>

@@ -132,6 +132,45 @@ html.dark {
   font-weight: 600;
 }
 
+/* 'Next page' card on the landing page — same visual language as the
+   doc footer's pager links (those styles are component-scoped, so this
+   block is our own). */
+.next-page {
+  padding-top: 1.5rem;
+}
+
+.vp-doc a.next-page-link,
+.vp-doc a.next-page-link:hover {
+  display: block;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 12px 16px 14px;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+
+.vp-doc a.next-page-link:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.next-page-desc {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.next-page-title {
+  display: block;
+  font-family: var(--book-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
 /* Chapter dividers read as an ornamented rule, not a hairline */
 .vp-doc hr {
   border: none;
