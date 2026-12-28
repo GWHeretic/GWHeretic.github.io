@@ -82,7 +82,7 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'theme-color', content: '#b45309' }],
+    ['meta', { name: 'theme-color', content: '#193337' }],
   ],
 
   themeConfig: {

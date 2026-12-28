@@ -325,21 +325,20 @@ onUnmounted(() => {
   animation: listen-chip-glow 3s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Breathing bright-leaf halo, always on at rest. Brand-2 (#3a7533) is
-   too dark to glow on a light page — it reads as a shadow — so the halo
-   uses a vivid green regardless of theme. */
+/* Breathing kelp-teal halo, always on at rest — the cover's secondary
+   accent, distinct from the vermillion CTAs. */
 @keyframes listen-chip-glow {
   0%, 100% {
     box-shadow:
-      0 0 10px 2px rgba(74, 222, 128, 0.65),
-      0 0 28px 6px rgba(74, 222, 128, 0.40),
-      0 0 60px 12px rgba(74, 222, 128, 0.22);
+      0 0 10px 2px rgba(95, 179, 163, 0.65),
+      0 0 28px 6px rgba(95, 179, 163, 0.40),
+      0 0 60px 12px rgba(95, 179, 163, 0.22);
   }
   50% {
     box-shadow:
-      0 0 16px 4px rgba(74, 222, 128, 0.9),
-      0 0 44px 10px rgba(74, 222, 128, 0.60),
-      0 0 90px 20px rgba(74, 222, 128, 0.35);
+      0 0 16px 4px rgba(95, 179, 163, 0.9),
+      0 0 44px 10px rgba(95, 179, 163, 0.60),
+      0 0 90px 20px rgba(95, 179, 163, 0.35);
   }
 }
 
@@ -349,9 +348,9 @@ onUnmounted(() => {
   background: var(--vp-c-default-soft);
   animation: none;
   box-shadow:
-    0 0 18px 4px rgba(74, 222, 128, 0.95),
-    0 0 50px 12px rgba(74, 222, 128, 0.65),
-    0 0 100px 24px rgba(74, 222, 128, 0.40);
+    0 0 18px 4px rgba(95, 179, 163, 0.95),
+    0 0 50px 12px rgba(95, 179, 163, 0.65),
+    0 0 100px 24px rgba(95, 179, 163, 0.40);
 }
 
 /* Injected as the first child of the hero .actions flex on layout:home —
