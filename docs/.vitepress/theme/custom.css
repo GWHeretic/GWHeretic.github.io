@@ -218,6 +218,21 @@ html.dark {
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
+/* Our navbar is sticky and occupies layout space, but the stock
+   layout still pads .VPContent by --vp-nav-height as if the bar were
+   fixed — that doubles the top clearance on every doc page. The hero
+   needs no help either: its own -64px margin already tucks it under
+   the bar. */
+.VPContent {
+  padding-top: 0 !important;
+}
+
+/* Stock doc top padding (32/48px by breakpoint) stacks on top of the
+   local-nav bar — pull the title up to a single breathing line. */
+.VPDoc {
+  padding-top: 1.25rem !important;
+}
+
 /* ---------------------------------------------------
    Hero Section: Safe Header Clearance & Layout Centering
 --------------------------------------------------- */
