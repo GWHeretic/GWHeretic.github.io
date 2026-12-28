@@ -159,6 +159,13 @@ html.dark {
   -webkit-backdrop-filter: blur(12px);
 }
 
+/* Keep the hairline under the navbar always visible — VitePress only
+   inks .divider-line when the bar isn't in its 'home top' state, so it
+   flashes on during load then vanishes once .top is applied. */
+.VPNavBar .divider-line {
+  background-color: var(--vp-c-divider) !important;
+}
+
 .VPNavScreen {
   background-color: var(--vp-nav-screen-bg-color) !important;
 }
