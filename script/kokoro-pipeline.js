@@ -47,20 +47,45 @@ const makeTts = ({ baseURL, apiKey, maxChars = Infinity }) => {
   };
 };
 
-const ttsEndpoints = [
-  makeTts({
+const endpointCfgs = [
+  {
     baseURL: process.env.KOKORO_BASE_URL || 'http://localhost:8880/v1',
     apiKey: process.env.KOKORO_API_KEY || '',
-  }),
-];
-if (process.env.KOKORO_FALLBACK_URL) {
-  ttsEndpoints.push(makeTts({
+  },
+  ...(process.env.KOKORO_FALLBACK_URL ? [{
     baseURL: process.env.KOKORO_FALLBACK_URL,
     apiKey: process.env.KOKORO_FALLBACK_KEY || '',
     maxChars: Number(process.env.KOKORO_FALLBACK_MAXCHARS || 1500),
-  }));
-}
+  }] : []),
+];
+const ttsEndpoints = endpointCfgs.map(makeTts);
 let preferredEndpoint = 0; // whichever endpoint last succeeded is tried first
+let probed = false;
+
+// Probe every endpoint with GET /models on the first real TTS call, so a
+// dead primary is discovered up front rather than mid-chunk — the first
+// healthy backend becomes preferred. A failed probe only deprioritizes;
+// the per-chunk retry still walks every endpoint. Auth-free retry too,
+// since some upstreams 500 on a Bearer header.
+async function probeEndpoints() {
+  const healthy = await Promise.all(endpointCfgs.map(async (cfg) => {
+    try {
+      const headers = cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {};
+      let res = await fetch(`${cfg.baseURL}/models`, { headers, signal: AbortSignal.timeout(15000) });
+      if (!res.ok && cfg.apiKey) {
+        res = await fetch(`${cfg.baseURL}/models`, { signal: AbortSignal.timeout(15000) });
+      }
+      if (!res.ok) console.warn(`TTS endpoint ${cfg.baseURL} answered ${res.status}`);
+      else console.log(`TTS endpoint healthy: ${cfg.baseURL}`);
+      return res.ok;
+    } catch (err) {
+      console.warn(`TTS endpoint ${cfg.baseURL} unreachable: ${String(err.message).slice(0, 80)}`);
+      return false;
+    }
+  }));
+  const first = healthy.indexOf(true);
+  if (first > 0) preferredEndpoint = first;
+}
 
 const CONTENT_DIR = './docs';
 const AUDIO_OUT_DIR = './docs/public/audio';
@@ -491,6 +516,7 @@ async function processFile(filePath) {
   // if ALL backends stay dead, don't burn retries on every remaining
   // chunk — after three exhausted attempts run() fails pages fast.
   const tts = async (input) => {
+    if (!probed) { probed = true; await probeEndpoints(); }
     if (deadBackendStrikes >= 3) {
       throw new Error('TTS backends unreachable — earlier requests exhausted all retries');
     }

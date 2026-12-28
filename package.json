@@ -11,6 +11,7 @@
     "check-audio-sync": "node script/check-audio-sync.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "vitepress": "latest",
     "vue": "latest"
   },

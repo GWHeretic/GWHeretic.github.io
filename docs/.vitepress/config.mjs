@@ -78,6 +78,11 @@ export default defineConfig({
   vite: {
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      // NotifyForm's Supabase backend — empty strings ship the mailto
+      // fallback. Populate via SUPABASE_URL / SUPABASE_ANON_KEY env at
+      // build time (Actions secrets in the deploy workflow).
+      __SUPABASE_URL__: JSON.stringify(process.env.SUPABASE_URL || ''),
+      __SUPABASE_ANON_KEY__: JSON.stringify(process.env.SUPABASE_ANON_KEY || ''),
     },
   },
 
