@@ -209,6 +209,17 @@ html.dark {
   background-color: var(--vp-nav-screen-bg-color) !important;
 }
 
+/* Single-line slim footer — stock pads it 32px/24px. */
+.VPFooter {
+  padding: 8px 24px !important;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-size: 13px;
+  line-height: 20px;
+}
+
 /* Replace the "..." overflow flyout (768–1279px) with the appearance
    switch inline in the bar. Below 768px the hamburger screen already
    carries the switch, so the flyout is never needed. */
