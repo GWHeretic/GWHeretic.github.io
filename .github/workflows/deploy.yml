@@ -45,12 +45,23 @@ jobs:
       - name: Install NPM Dependencies
         run: npm install
 
+      # Build first: a build error must fail fast — minutes, not a full
+      # TTS regen. Audio lands in dist via the explicit copy below since
+      # it doesn't exist yet at build time.
+      - name: Build VitePress Site
+        env:
+          # Inlined into the bundle for NotifyForm; absent secrets build
+          # the mailto fallback instead.
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: npm run docs:build
+
       # Audio is generated per-deploy and shipped via dist — it is a
       # build artifact (gitignored), never committed back. Restore the
       # previous run's artifacts so the pipeline's content-hash skip
       # regenerates only changed pages.
       - name: Restore audio cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: docs/public/audio
           key: kokoro-audio-${{ hashFiles('docs/**/*.md') }}
@@ -78,13 +89,21 @@ jobs:
           KOKORO_FALLBACK_KEY: ${{ secrets.KOKORO_API_KEY }}
         run: npm run generate-audio
 
-      - name: Build VitePress Site
-        env:
-          # Inlined into the bundle for NotifyForm; absent secrets build
-          # the mailto fallback instead.
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: npm run docs:build
+      # Save immediately — the implicit post-job save of actions/cache
+      # only runs on success, which would abandon hours of TTS output if
+      # any later step fails. continue-on-error covers the benign
+      # "cache already exists" when the key is unchanged.
+      - name: Save audio cache
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: docs/public/audio
+          key: kokoro-audio-${{ hashFiles('docs/**/*.md') }}
+
+      # Build ran before the audio existed, so VitePress's public-dir
+      # copy didn't see it — land it in dist explicitly.
+      - name: Copy audio into dist
+        run: test ! -d docs/public/audio || cp -r docs/public/audio docs/.vitepress/dist/
 
       - name: Validate audio sync maps vs built pages
         run: npm run check-audio-sync
