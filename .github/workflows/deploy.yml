@@ -68,6 +68,11 @@ jobs:
           # pipeline fails over to the fallback host per chunk.
           KOKORO_BASE_URL: https://mynah-01.dev.btwo.me/v1
           KOKORO_API_KEY: ${{ secrets.MYNAH_KOKORO_KEY }}
+          # Voice + model for every page. Voice supports Kokoro's blend
+          # syntax ("af_bella+af_sky", "am_adam(2)+af_bella(1)") — change
+          # it here and the next deploy re-voices the whole book.
+          KOKORO_VOICE: af_bella
+          KOKORO_MODEL: kokoro
           # Fallback keeps deploys working if mynah-01 is down.
           KOKORO_FALLBACK_URL: https://voice.i.rickey.io/v1
           KOKORO_FALLBACK_KEY: ${{ secrets.KOKORO_API_KEY }}

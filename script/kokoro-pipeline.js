@@ -13,7 +13,11 @@ import { execSync } from 'child_process';
 // the OpenAI SDK: the SDK always sends Authorization, and the fallback
 // host 500s on any Bearer header — plus the SDK's hidden auto-retries
 // are wasted on a dying backend. KOKORO_FALLBACK_KEY is sent only if set.
+// Voice accepts Kokoro's blend syntax too — "af_bella+af_sky" or weighted
+// "am_adam(2)+af_bella(1)". KOKORO_MODEL selects the model string the
+// server exposes (kokoro, kokoro_v1, etc).
 const KOKORO_VOICE = process.env.KOKORO_VOICE || 'af_bella';
+const KOKORO_MODEL = process.env.KOKORO_MODEL || 'kokoro';
 
 const makeTts = ({ baseURL, apiKey, maxChars = Infinity }) => {
   const send = async (input) => {
@@ -23,7 +27,7 @@ const makeTts = ({ baseURL, apiKey, maxChars = Infinity }) => {
         'Content-Type': 'application/json',
         ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       },
-      body: JSON.stringify({ model: 'kokoro', voice: KOKORO_VOICE, input }),
+      body: JSON.stringify({ model: KOKORO_MODEL, voice: KOKORO_VOICE, input }),
     });
     if (!res.ok) {
       throw new Error(`${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
@@ -433,9 +437,11 @@ async function processFile(filePath) {
   // Content-hash skip: the sync map records the hash of the exact text
   // that was narrated, so a cached artifact regenerates only when the
   // prose actually changed — mtime races (CI checkout, cache restore)
-  // can't misfire either way.
+  // can't misfire either way. Voice + model are hashed too, so changing
+  // KOKORO_VOICE/KOKORO_MODEL re-voices every page.
   const textHash = (() => {
     const h = crypto.createHash('sha256');
+    h.update(`${KOKORO_MODEL}|${KOKORO_VOICE}|`);
     for (const node of rawNodes) h.update(sanitizeTextForTTS(extractText(node), useMath) || '');
     return h.digest('hex').slice(0, 16);
   })();
