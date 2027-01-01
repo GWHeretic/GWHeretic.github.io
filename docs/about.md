@@ -16,7 +16,7 @@ Growing up in the '60s on Jacques Cousteau, Sea Hunt, and National Geographic sp
 ## On this site
 
 - The **Prologue** and **Introduction** in full.
-- The **opening of each of the nine chapters** — enough to hear the argument and the voice.
+- **Chapter 1** in full — enough to hear the argument and the voice.
 - Every page is **narrated**: press the Listen chip at the top of any page and the text highlights in sync with the audio.
 
 ## How the audio works

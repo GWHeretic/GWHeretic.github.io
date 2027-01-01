@@ -12,14 +12,9 @@ const readingOrder = [
   { text: 'Prologue', link: '/prologue' },
   { text: 'Introduction', link: '/introduction' },
   { text: 'Chapter 1 — Global Warming', link: '/chapters/chapter-01-global-warming' },
-  { text: 'Chapter 2 — Mother Earth', link: '/chapters/chapter-02-mother-earth' },
-  { text: 'Chapter 3 — Industrial Revolution', link: '/chapters/chapter-03-industrial-revolution' },
-  { text: 'Chapter 4 — The Religion of Environmentalism', link: '/chapters/chapter-04-the-religion-of-environmentalism' },
-  { text: 'Chapter 5 — Global Climate', link: '/chapters/chapter-05-global-climate' },
-  { text: 'Chapter 6 — Energy', link: '/chapters/chapter-06-energy' },
-  { text: 'Chapter 7 — Renewable Resources', link: '/chapters/chapter-07-renewable-resources' },
-  { text: 'Chapter 8 — Conclusions', link: '/chapters/chapter-08-conclusions' },
-  { text: 'Chapter 9 — Solutions', link: '/chapters/chapter-09-solutions' },
+  // Chapters 2-9 stay in the repo but are off the public site for now —
+  // excluded below via srcExclude + the audio pipeline's SKIP set, so
+  // the nav, footer chain, pages, and narration all drop together.
   { text: 'Buy the Book', link: '/buy' },
   { text: 'About the Book', link: '/about' },
 ]
@@ -29,6 +24,14 @@ const readingOrder = [
 const CHAIN_EXCLUDE = new Set([
   'index.md',
   'thanks.md',
+  'chapter-02-mother-earth.md',
+  'chapter-03-industrial-revolution.md',
+  'chapter-04-the-religion-of-environmentalism.md',
+  'chapter-05-global-climate.md',
+  'chapter-06-energy.md',
+  'chapter-07-renewable-resources.md',
+  'chapter-08-conclusions.md',
+  'chapter-09-solutions.md',
 ])
 
 // Guard the chain: transformPageData resolves links via findIndex (FIRST
@@ -74,6 +77,9 @@ export default defineConfig({
   // Change to '/<repo>/' if this ever moves back to a project site.
   base: '/',
   cleanUrls: true,
+  // Preview scope: only the Prologue, Introduction, and Chapter 1 are
+  // published — later chapters stay in the repo but aren't built.
+  srcExclude: ['**/chapters/chapter-0[2-9]-*.md'],
 
   vite: {
     define: {

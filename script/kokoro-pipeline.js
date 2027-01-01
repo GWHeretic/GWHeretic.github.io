@@ -379,7 +379,19 @@ function sanitizeTextForTTS(text, useMath = false) {
 
 // Pages that get no narration — add basenames here for pages that
 // shouldn't be read aloud (landing stubs, index pages, etc.).
-const SKIP = new Set([]);
+// Pages skipped by the narration pipeline. Mirrors the config.mjs
+// srcExclude preview gate: chapters 2-9 stay in the repo but aren't
+// published, so their audio is dropped rather than regenerated.
+const SKIP = new Set([
+  'chapter-02-mother-earth',
+  'chapter-03-industrial-revolution',
+  'chapter-04-the-religion-of-environmentalism',
+  'chapter-05-global-climate',
+  'chapter-06-energy',
+  'chapter-07-renewable-resources',
+  'chapter-08-conclusions',
+  'chapter-09-solutions',
+]);
 
 // Redirect stubs (docs/*.md with `redirect:` frontmatter — the short
 // share URLs) emit a one-line bounce page, not prose. Skipping them
@@ -629,8 +641,18 @@ async function run() {
   for await (const filePath of walk(CONTENT_DIR)) {
     files.push(filePath);
     const filename = path.basename(filePath, '.md');
-    if (SKIP.has(filename)) continue;
     const head = (await fs.readFile(filePath, 'utf-8')).slice(0, 2000);
+    if (SKIP.has(filename)) {
+      // Unpublished page — drop previously generated narration so the
+      // built site (and the saved cache) stops shipping it.
+      const outName = resolveAudioName(head, filename);
+      for (const p of [
+        path.join(AUDIO_OUT_DIR, `${outName}.mp3`),
+        path.join(SYNC_MAP_DIR, `${outName}.json`),
+        path.join(SYNC_MAP_DIR, `${outName}.hash`),
+      ]) await fs.rm(p, { force: true });
+      continue;
+    }
     if (isRedirectStub(head)) continue;
     const outName = resolveAudioName(head, filename);
     if (!outNames.has(outName)) outNames.set(outName, []);
@@ -674,5 +696,5 @@ export {
   silenceIntervals, alignNodes, buildSyncEntries, proportionalNodes,
   walk, SKIP, isRedirectStub, resolveAudioName,
   getRenderableNodes, extractText, sanitizeTextForTTS, proseSource, CONTENT_DIR,
-  MAP_VERSION,
+  MAP_VERSION, KOKORO_MODEL, KOKORO_VOICE,
 };

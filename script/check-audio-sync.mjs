@@ -35,7 +35,7 @@ import { collectSyncElements } from '../docs/.vitepress/lib/sync-elements.mjs';
 import {
   walk, SKIP, isRedirectStub, resolveAudioName,
   getRenderableNodes, extractText, sanitizeTextForTTS, proseSource, CONTENT_DIR,
-  MAP_VERSION,
+  MAP_VERSION, KOKORO_MODEL, KOKORO_VOICE,
 } from './kokoro-pipeline.js';
 
 const DIST = './docs/.vitepress/dist';
@@ -122,6 +122,9 @@ for await (const filePath of walk(CONTENT_DIR)) {
   // a genuine drift bug and fails the build.
   const rawNodes = getRenderableNodes({ children: ast.children });
   const h = createHash('sha256');
+  // Same inputs as the pipeline's textHash — voice + model included, so a
+  // re-voice marks old maps stale rather than silently passing them.
+  h.update(`${KOKORO_MODEL}|${KOKORO_VOICE}|`);
   for (const n of rawNodes) h.update(sanitizeTextForTTS(extractText(n), useMath) || '');
   const textHash = h.digest('hex').slice(0, 16);
   const stored = existsSync(hashPath) ? (await readFile(hashPath, 'utf-8')).trim() : '';
